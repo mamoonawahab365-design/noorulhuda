@@ -2,7 +2,7 @@ const CFG={price:400,was:500,cur:"Rs ",api:"",wa:"923048648741",payTo:"Mamoona R
 methods:[{n:"JazzCash",no:"03048648741"}]};
 const IMG={
  "b1": {
-  "cover": "images/b1-cover.jpg",
+  "cover": "images/b1-cover-new.jpg",
   "prev": [
    "images/b1-page1.jpg",
    "images/b1-page2.jpg",
@@ -42,7 +42,7 @@ const IMG={
   ]
  },
  "b6": {
-  "cover": "images/b6-cover.jpg",
+  "cover": "images/b6-cover-new.jpg",
   "prev": [
    "images/b6-page1.jpg",
    "images/b6-page2.jpg",
@@ -50,7 +50,7 @@ const IMG={
   ]
  },
  "b7": {
-  "cover": "images/b7-cover.jpg",
+  "cover": "images/b7-cover-new.jpg",
   "prev": [
    "images/b7-page1.jpg",
    "images/b7-page2.jpg",
@@ -59,18 +59,14 @@ const IMG={
  }
 };
 const B=[
-{id:"b7",t:"Arabic Letters Made Easy",d:"A fun and interactive Arabic alphabet workbook covering letters, sounds, pronunciation, makhraj and practice.",p:32,a:""},
-{id:"b1",t:"Let’s Learn Arabic",d:"The Arabic alphabet from Alif to Ya with Learn, Trace, Color and Draw activities.",p:58,a:"Ages 3–6"},
-{id:"b2",t:"Arabic Letter Shapes & Activities",d:"Letter shapes (initial, medial, final, isolated) with Learn, Recognize, Trace and Write activities.",p:30,a:"Nursery Level"},
-{id:"b3",t:"Letter Shapes: Alif to Yaa",d:"Every letter shown in its four forms with picture words. [Edit title if needed]",p:29,a:"Nursery Level"},
-{id:"b4",t:"Arabic Harakat & Activities",d:"Fatha, Kasra and Damma, Madd letters, tanween and word-building for each letter.",p:29,a:"Nursery Level"},
-{id:"b5",t:"Arabic Letters with Short Harakat",d:"Letters with fatha, damma, kasra and sukun, taught with hand-gesture cards.",p:29,a:"Nursery Level"},
-{id:"b6",t:"Arabic Letter Learners",d:"Learn, Recognize, Trace and Practice: Arabic letters, shapes, tracing and fun activities.",p:30,a:""}];
+{id:"b6",t:"Arabic Letter Shape & Activity",d:"Every Arabic letter in its beginning, middle, end and isolated forms, with picture examples.",p:30,a:"Nursery Level"},
+{id:"b7",t:"Arabic Letters Made Easy",d:"Letter shape, sound, pronunciation, makhraj, example and tracing practice for every letter.",p:32,a:""},
+{id:"b1",t:"Let's Learn Arabic — Colouring & Tracing",d:"Arabic alphabet from Alif to Ya with learn, trace, colour and draw activities.",p:58,a:"Ages 3–6"}];
 const $=s=>document.querySelector(s),F=n=>CFG.cur+n.toLocaleString("en-US");
 let cart={};try{cart=JSON.parse(localStorage.getItem("nuh-cart")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("nuh-cart",JSON.stringify(cart))}catch(e){}};
 const bk=id=>B.find(b=>b.id==id);
-$("#fl").innerHTML=["b7","b1","b4"].map(i=>`<img src="${IMG[i].cover}" alt="${bk(i).t}">`).join("");
+$("#fl").innerHTML=["b6","b7","b1"].map(i=>`<img src="${IMG[i].cover}" alt="${bk(i).t}">`).join("");
 $("#gr").innerHTML=B.map(b=>`<article class="card rv"><div class="im" data-pv="${b.id}">${b.id=="b7"?'<span class="bs">⭐ Best Seller</span>':""}<img src="${IMG[b.id].cover}" alt="${b.t} cover" loading="lazy"></div><div class="bd"><span class="meta">${b.p} PDF pages${b.a?" · "+b.a:""}</span><h3>${b.t}</h3><p>${b.d}</p><div class="pr"><b>${F(CFG.price)}</b><s>${F(CFG.was)}</s><span>Save ${F(CFG.was-CFG.price)}</span></div><div class="ca"><button class="btn o s" data-pv="${b.id}">Preview</button><button class="btn s" data-add="${b.id}">Add to Cart</button></div></div></article>`).join("");
 function toast(m){const t=$("#ts");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)}
 const cnt=()=>Object.keys(cart).length,tot=()=>cnt()*CFG.price;
